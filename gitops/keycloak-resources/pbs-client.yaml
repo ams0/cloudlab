@@ -1,0 +1,41 @@
+---
+# OIDC client for the home Proxmox Backup Server (VM 111 "pbs" on nas, realm
+# "keycloak" in PBS). Confidential — the PBS proxy does the code exchange
+# server-side. PBS (4.x) has no groups claim, so authorization is a per-user ACL
+# set on the PBS host (alessandro@keycloak -> Admin on /).
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClient
+metadata:
+  name: pbs
+  namespace: keycloak-operator
+spec:
+  clientId: pbs
+  name: Proxmox Backup Server
+  description: Home Proxmox Backup Server login (confidential client, authorization code)
+  realmRef:
+    name: kubespaces
+    kind: KeycloakRealm
+  enabled: true
+  protocol: openid-connect
+  public: false
+  standardFlowEnabled: true
+  implicitFlowEnabled: false
+  directAccess: false
+  # Created by roles/flux from vault_pbs_oidc_client_secret; the same value is
+  # the PBS realm client-key.
+  secret: "$pbs-oidc:clientSecret"
+  webUrl: https://192.168.178.225:8007
+  # PBS uses the browser's origin as redirect_uri: list every URL the UI is
+  # opened on.
+  redirectUris:
+    - https://192.168.178.225:8007
+    - https://192.168.178.225:8007/*
+  webOrigins:
+    - https://192.168.178.225:8007
+  defaultClientScopes:
+    - basic
+    - acr
+    - profile
+    - email
+    - roles
+    - web-origins

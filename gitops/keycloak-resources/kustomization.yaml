@@ -15,4 +15,5 @@ resources:
   - postiz-client.yaml
   - openbao-client.yaml
   - proxmox-client.yaml
+  - pbs-client.yaml
   - netbox-client.yaml

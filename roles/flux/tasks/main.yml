@@ -601,6 +601,19 @@
   no_log: true
   when: vault_proxmox_oidc_client_secret | default('') | trim | length > 0
 
+# Client secret for the "pbs" KeycloakClient (gitops/keycloak-resources/
+# pbs-client.yaml reads it as $pbs-oidc:clientSecret). Also set as the PBS
+# realm client-key on the home Proxmox Backup Server.
+- name: Create pbs OIDC client secret
+  shell: |
+    kubectl -n keycloak-operator create secret generic pbs-oidc \
+      --from-literal=clientSecret={{ vault_pbs_oidc_client_secret | quote }} \
+      --dry-run=client -o yaml | kubectl apply -f -
+  register: pbs_oidc_secret
+  changed_when: "'configured' in pbs_oidc_secret.stdout or 'created' in pbs_oidc_secret.stdout"
+  no_log: true
+  when: vault_pbs_oidc_client_secret | default('') | trim | length > 0
+
 - name: Create netbox OIDC client secret
   shell: |
     kubectl -n keycloak-operator create secret generic netbox-oidc \
