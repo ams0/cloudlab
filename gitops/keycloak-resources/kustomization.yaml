@@ -17,3 +17,4 @@ resources:
   - proxmox-client.yaml
   - pbs-client.yaml
   - netbox-client.yaml
+  - headlamp-client.yaml

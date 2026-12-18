@@ -1,0 +1,63 @@
+---
+# OIDC client for Headlamp on the home Talos cluster
+# (https://headlamp.home.ams0.org, managed by the ams0 home repo). Confidential:
+# Headlamp does the code exchange server-side, then sends the ID token to the
+# kube-apiserver, which trusts this realm (Omni patch oidc-keycloak.yaml) with
+# audience "headlamp". Authorization is group-based: the apiserver maps Keycloak
+# group X to Kubernetes group "keycloak:X" (k8s-home-admins -> cluster-admin).
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClient
+metadata:
+  name: headlamp
+  namespace: keycloak-operator
+spec:
+  clientId: headlamp
+  name: Headlamp (home cluster)
+  description: Home Kubernetes cluster UI login (confidential client, authorization code)
+  realmRef:
+    name: kubespaces
+    kind: KeycloakRealm
+  enabled: true
+  protocol: openid-connect
+  public: false
+  standardFlowEnabled: true
+  implicitFlowEnabled: false
+  directAccess: false
+  # Created by roles/flux from vault_headlamp_oidc_client_secret; the home repo
+  # holds the same value in clusters/home/gitops/apps/headlamp/oidc.sops.yaml.
+  secret: "$headlamp-oidc:clientSecret"
+  webUrl: https://headlamp.home.ams0.org
+  redirectUris:
+    - https://headlamp.home.ams0.org/oidc-callback
+  webOrigins:
+    - https://headlamp.home.ams0.org
+  defaultClientScopes:
+    - basic
+    - acr
+    - profile
+    - email
+    - roles
+    - web-origins
+  protocolMappers:
+    - name: groups
+      protocol: openid-connect
+      protocolMapper: oidc-group-membership-mapper
+      config:
+        claim.name: groups
+        full.path: "false"
+        id.token.claim: "true"
+        access.token.claim: "true"
+        userinfo.token.claim: "true"
+---
+# Members get cluster-admin on the home Kubernetes cluster.
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmGroup
+metadata:
+  name: k8s-home-admins
+  namespace: keycloak-operator
+spec:
+  name: k8s-home-admins
+  description: cluster-admin on the home Kubernetes cluster (Headlamp)
+  realmRef:
+    name: kubespaces
+    kind: KeycloakRealm

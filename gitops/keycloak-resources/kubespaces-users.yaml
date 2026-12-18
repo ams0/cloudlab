@@ -30,6 +30,7 @@ spec:
   groups:
     - proxmox-admins
     - netbox-admins
+    - k8s-home-admins
   # Created by roles/flux from vault_opencloud_user_password.
   passwordSecret:
     name: opencloud-user
