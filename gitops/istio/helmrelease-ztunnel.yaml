@@ -29,6 +29,15 @@ spec:
       retries: 3
   releaseName: ztunnel
   values:
+    # Single 4-core node at ~88% CPU requested: a surge pod (chart default
+    # maxSurge 1) holds the room istiod needs, and the new ztunnel can't go
+    # Ready without istiod -> upgrade deadlock (2026-12-19). Replace in place;
+    # brief ambient data-plane blip on each upgrade, same trade as istiod.
+    updateStrategy:
+      type: RollingUpdate
+      rollingUpdate:
+        maxSurge: 0
+        maxUnavailable: 1
     hub: docker.io/istio
     tag: "1.30.3" # renovate: istio
     global:
