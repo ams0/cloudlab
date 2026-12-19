@@ -14,4 +14,4 @@ spec:
     operation: copy
   url: oci://ghcr.io/block/buzz/charts/buzz
   ref:
-    tag: "0.1.11"
+    tag: "0.1.13"
