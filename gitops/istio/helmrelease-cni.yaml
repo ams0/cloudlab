@@ -12,10 +12,10 @@ spec:
       namespace: flux-system
   chart:
     spec:
-      chart: cni
-      version: "1.30.3"
+      chart: ./manifests/charts/istio-cni
+      reconcileStrategy: Revision
       sourceRef:
-        kind: HelmRepository
+        kind: GitRepository
         name: istio
         namespace: flux-system
       interval: 1h
@@ -30,3 +30,6 @@ spec:
   releaseName: istio-cni
   values:
     profile: ambient
+    global:
+      hub: docker.io/istio
+      tag: "1.30.3" # renovate: istio

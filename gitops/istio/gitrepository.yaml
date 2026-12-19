@@ -1,0 +1,20 @@
+---
+# Istio charts straight from the istio/istio git tag: the upstream chart repo
+# (istio-release.storage.googleapis.com) and registry.istio.io answer 403 to
+# anonymous clients since Dec 2026, so images come from docker.io/istio. Charts
+# in git carry test defaults (hub registry.istio.io/testing, tag latest), so the
+# HelmReleases always set hub and tag. Renovate bumps every
+# "# renovate: istio" version together; reconcileStrategy Revision re-renders
+# on each new tag (git charts are versioned 1.0.0).
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: istio
+  namespace: flux-system
+spec:
+  interval: 12h
+  url: https://github.com/istio/istio
+  ref:
+    tag: "1.30.3" # Renovate flux manager; grouped with the "# renovate: istio" image tags
+  sparseCheckout:
+    - manifests/charts

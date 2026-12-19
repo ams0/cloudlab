@@ -9,10 +9,10 @@ spec:
   timeout: 10m
   chart:
     spec:
-      chart: base
-      version: "1.30.3"
+      chart: ./manifests/charts/base
+      reconcileStrategy: Revision
       sourceRef:
-        kind: HelmRepository
+        kind: GitRepository
         name: istio
         namespace: flux-system
       interval: 1h

@@ -35,6 +35,18 @@
         "tag:\\s*[\"']?(?<currentValue>[^\"'\\s]+)[\"']?\\s*#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)"
       ],
       "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Istio: GitRepository tag and image tags marked '# renovate: istio' (charts come from the istio/istio git tag; see gitops/istio/gitrepository.yaml)",
+      "managerFilePatterns": [
+        "/gitops/istio/.+\\.yaml$/"
+      ],
+      "matchStrings": [
+        "(?:tag):\\s*\"(?<currentValue>[0-9][^\"]*)\"\\s*#\\s*renovate:\\s*istio"
+      ],
+      "depNameTemplate": "istio/istio",
+      "datasourceTemplate": "github-tags"
     }
   ],
   "packageRules": [
@@ -66,6 +78,15 @@
       ],
       "groupName": "n8n",
       "commitMessageTopic": "n8n"
+    },
+    {
+      "description": "Istio: GitRepository tag (flux manager, dep 'istio') and image tags (regex, dep 'istio/istio') move together; only plain x.y.z tags, which match the docker.io/istio image tags (some releases also carry a duplicate v-prefixed git tag)",
+      "matchDepNames": [
+        "istio",
+        "istio/istio"
+      ],
+      "groupName": "istio",
+      "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/"
     }
   ],
   "branchConcurrentLimit": 0

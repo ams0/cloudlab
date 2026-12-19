@@ -12,10 +12,10 @@ spec:
       namespace: flux-system
   chart:
     spec:
-      chart: ztunnel
-      version: "1.30.3"
+      chart: ./manifests/charts/ztunnel
+      reconcileStrategy: Revision
       sourceRef:
-        kind: HelmRepository
+        kind: GitRepository
         name: istio
         namespace: flux-system
       interval: 1h
@@ -28,3 +28,9 @@ spec:
     remediation:
       retries: 3
   releaseName: ztunnel
+  values:
+    hub: docker.io/istio
+    tag: "1.30.3" # renovate: istio
+    global:
+      hub: docker.io/istio
+      tag: "1.30.3" # renovate: istio
