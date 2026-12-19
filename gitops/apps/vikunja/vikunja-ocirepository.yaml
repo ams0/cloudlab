@@ -10,4 +10,4 @@ spec:
     operation: copy
   url: oci://ghcr.io/go-vikunja/helm-chart/vikunja
   ref:
-    semver: ">= 2.0.2"
+    tag: "2.7.0"

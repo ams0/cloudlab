@@ -10,4 +10,4 @@ spec:
     operation: copy
   url: oci://ghcr.io/mogenius/helm-charts/renovate-operator
   ref:
-    semver: ">= 6.3.0"
+    tag: "7.2.0"

@@ -10,4 +10,4 @@ spec:
     operation: copy
   url: oci://ghcr.io/siderolabs/charts/omni
   ref:
-    semver: ">= 2.5.10"
+    tag: "2.15.1"

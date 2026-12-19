@@ -10,4 +10,4 @@ spec:
     operation: copy
   url: oci://ghcr.io/element-hq/ess-helm/matrix-stack
   ref:
-    semver: ">= 26.2.4-dev"
+    tag: "26.12.4"

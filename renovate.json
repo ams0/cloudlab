@@ -4,7 +4,7 @@
     "config:recommended",
     ":disableRateLimiting"
   ],
-  "prConcurrentLimit": 5,
+  "prConcurrentLimit": 0,
   "prHourlyLimit": 0,
   "semanticCommits": "enabled",
   "separateMinorPatch": true,
@@ -13,7 +13,7 @@
     "renovate"
   ],
   "schedule": [
-    "every weekend"
+    "at any time"
   ],
   "flux": {
     "managerFilePatterns": [
@@ -39,13 +39,22 @@
   ],
   "packageRules": [
     {
-      "description": "Auto-merge patch updates",
+      "description": "Apply every update automatically, majors included, as soon as it is released (owner's choice, 2026-12-19). Merged straight to main without a PR; breakage is caught by the Datadog monitors that email alessandro@kubespaces.io.",
       "matchUpdateTypes": [
-        "patch"
+        "major",
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest",
+        "lockFileMaintenance",
+        "rollback",
+        "bump",
+        "replacement"
       ],
       "automerge": true,
-      "automergeType": "pr",
-      "automergeStrategy": "squash"
+      "automergeType": "branch",
+      "ignoreTests": true
     },
     {
       "description": "Group all n8n updates",
@@ -58,5 +67,6 @@
       "groupName": "n8n",
       "commitMessageTopic": "n8n"
     }
-  ]
+  ],
+  "branchConcurrentLimit": 0
 }

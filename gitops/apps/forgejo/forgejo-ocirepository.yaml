@@ -10,4 +10,4 @@ spec:
     operation: copy
   url: oci://code.forgejo.org/forgejo-helm/forgejo
   ref:
-    semver: ">= 1.0.0"
+    tag: "17.3.5"
