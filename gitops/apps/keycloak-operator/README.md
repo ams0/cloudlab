@@ -51,6 +51,15 @@ secret stored as `vault_keycloak_operator_client_secret`; `roles/flux` creates
 the `keycloak-operator-auth` Secret from it, the same way every other app secret
 here is created.
 
+**Keycloak ≥ 26.8.2: the client needs the `kc-admin-api` scope.** 26.8.2 added an
+audience check to the Admin REST API; tokens without the `kc-admin-api` scope get
+`HTTP 401 Unauthorized`. The upgrade only assigns it to `admin-cli` and the admin
+console, so on 2026-12-18 (26.8.1 → 26.8.3, via the floating chart semver) every
+CR failed with 401 until `kc-admin-api` was added as a **default client scope** of
+`keycloak-operator` in the master realm (Clients → keycloak-operator → Client
+scopes, or `PUT /admin/realms/master/clients/<id>/default-client-scopes/<scope-id>`).
+Do this too when recreating the client.
+
 To rotate: regenerate the client secret in Keycloak, update the vault value, delete
 the Secret, and re-run `ansible-playbook site.yml --tags flux`.
 
