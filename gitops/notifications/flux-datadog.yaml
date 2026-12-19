@@ -1,0 +1,46 @@
+# Flux -> Datadog events. Every error event (failed apply, health check,
+# Helm install/upgrade, source fetch) becomes a Datadog event tagged
+# cluster:vps; the Datadog monitor "[Flux] reconciliation errors" emails
+# alessandro@kubespaces.io. Event sources must name each namespace: add a line
+# when Flux objects appear in a new namespace.
+apiVersion: notification.toolkit.fluxcd.io/v1
+kind: Provider
+metadata:
+  name: datadog
+  namespace: flux-system
+spec:
+  type: datadog
+  address: https://api.datadoghq.com
+  secretRef:
+    name: datadog-flux
+---
+apiVersion: notification.toolkit.fluxcd.io/v1
+kind: Alert
+metadata:
+  name: datadog-errors
+  namespace: flux-system
+spec:
+  providerRef:
+    name: datadog
+  eventSeverity: error
+  eventMetadata:
+    cluster: vps
+  eventSources:
+    - kind: Kustomization
+      name: '*'
+      namespace: flux-system
+    - kind: GitRepository
+      name: '*'
+      namespace: flux-system
+    - kind: OCIRepository
+      name: '*'
+      namespace: flux-system
+    - kind: HelmRepository
+      name: '*'
+      namespace: flux-system
+    - kind: HelmChart
+      name: '*'
+      namespace: flux-system
+    - kind: HelmRelease
+      name: '*'
+      namespace: flux-system

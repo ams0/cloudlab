@@ -19,8 +19,19 @@ spec:
   timeout: 2m
   path: ./gitops/keycloak-resources
   prune: true
-  # No health checks: Flux has no built-in readiness semantics for these kinds.
-  wait: false
+  # Health-check every Keycloak CR via CEL: the operator reports success as
+  # status.value "OK" (status.connected for the Keycloak connection). Any
+  # other value (e.g. the 2026-12-18 "HTTP 401 Unauthorized") fails the
+  # health check, Flux emits an error event, and Datadog emails about it.
+  wait: true
+  healthCheckExprs:
+    - apiVersion: v1.edp.epam.com/v1
+      kind: Keycloak
+      current: has(status.connected) && status.connected == true
+      failed: has(status.connected) && status.connected == false
+    - apiVersion: v1.edp.epam.com/v1
+      current: has(status.value) && status.value == 'OK'
+      failed: has(status.value) && status.value != 'OK' && status.value != '' && status.value != 'in progress'
   sourceRef:
     kind: GitRepository
     name: flux-system

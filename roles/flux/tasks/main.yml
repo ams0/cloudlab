@@ -342,6 +342,18 @@
     - velero_s3_access_key is defined
     - velero_s3_secret_key is defined
 
+# Datadog API key for the Flux notification Provider (gitops/notifications):
+# Flux error events go to Datadog, where a monitor emails on failures.
+- name: Create Flux Datadog token secret
+  shell: |
+    kubectl -n flux-system create secret generic datadog-flux \
+      --from-literal=token={{ vault_datadog_api_key | quote }} \
+      --dry-run=client -o yaml | kubectl apply -f -
+  register: datadog_flux_secret
+  changed_when: "'configured' in datadog_flux_secret.stdout or 'created' in datadog_flux_secret.stdout"
+  no_log: true
+  when: vault_datadog_api_key | default('') | trim | length > 0
+
 - name: Create keycloak-operator namespace if not exists
   shell: kubectl create namespace keycloak-operator --dry-run=client -o yaml | kubectl apply -f -
   changed_when: false

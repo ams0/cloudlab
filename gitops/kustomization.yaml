@@ -11,6 +11,7 @@ resources:
 # --- core plumbing (enabled) ---
 - namespace.yaml
 - flux-receiver
+- notifications
 - gateway-api/experimental-install-v1.4.0.yaml
 - istio
 - cnpg
