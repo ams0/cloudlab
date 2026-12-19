@@ -23,7 +23,7 @@ spec:
       containers:
         - name: api
           # Keep api and web on the same release.
-          image: ghcr.io/duartesantos8/opengym-api:1.4.5 # renovate: datasource=docker depName=ghcr.io/duartesantos8/opengym-api
+          image: ghcr.io/duartesantos8/opengym-api:1.4.7 # renovate: datasource=docker depName=ghcr.io/duartesantos8/opengym-api
           env:
             - name: PORT
               value: "3000"
