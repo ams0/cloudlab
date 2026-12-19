@@ -3,7 +3,7 @@
 # cluster:vps; the Datadog monitor "[Flux] reconciliation errors" emails
 # alessandro@kubespaces.io. Event sources must name each namespace: add a line
 # when Flux objects appear in a new namespace.
-apiVersion: notification.toolkit.fluxcd.io/v1beta3
+apiVersion: notification.toolkit.fluxcd.io/v1
 kind: Provider
 metadata:
   name: datadog
