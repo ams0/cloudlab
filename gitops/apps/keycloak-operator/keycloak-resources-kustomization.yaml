@@ -19,7 +19,8 @@ spec:
   timeout: 2m
   path: ./gitops/keycloak-resources
   prune: true
-  # Health-check every Keycloak CR via CEL: the operator reports success as
+  # Health-check every Keycloak CR via CEL (this Flux needs one entry per kind;
+  # unused kinds are harmless): the operator reports success as
   # status.value "OK" (status.connected for the Keycloak connection). Any
   # other value (e.g. the 2026-12-18 "HTTP 401 Unauthorized") fails the
   # health check, Flux emits an error event, and Datadog emails about it.
@@ -30,6 +31,39 @@ spec:
       current: has(status.connected) && status.connected == true
       failed: has(status.connected) && status.connected == false
     - apiVersion: v1.edp.epam.com/v1
+      kind: KeycloakRealm
+      current: has(status.value) && status.value == 'OK'
+      failed: has(status.value) && status.value != 'OK' && status.value != '' && status.value != 'in progress'
+    - apiVersion: v1.edp.epam.com/v1
+      kind: KeycloakClient
+      current: has(status.value) && status.value == 'OK'
+      failed: has(status.value) && status.value != 'OK' && status.value != '' && status.value != 'in progress'
+    - apiVersion: v1.edp.epam.com/v1
+      kind: KeycloakRealmGroup
+      current: has(status.value) && status.value == 'OK'
+      failed: has(status.value) && status.value != 'OK' && status.value != '' && status.value != 'in progress'
+    - apiVersion: v1.edp.epam.com/v1
+      kind: KeycloakRealmUser
+      current: has(status.value) && status.value == 'OK'
+      failed: has(status.value) && status.value != 'OK' && status.value != '' && status.value != 'in progress'
+    - apiVersion: v1.edp.epam.com/v1
+      kind: KeycloakClientScope
+      current: has(status.value) && status.value == 'OK'
+      failed: has(status.value) && status.value != 'OK' && status.value != '' && status.value != 'in progress'
+    - apiVersion: v1.edp.epam.com/v1
+      kind: KeycloakRealmRole
+      current: has(status.value) && status.value == 'OK'
+      failed: has(status.value) && status.value != 'OK' && status.value != '' && status.value != 'in progress'
+    - apiVersion: v1.edp.epam.com/v1
+      kind: KeycloakRealmIdentityProvider
+      current: has(status.value) && status.value == 'OK'
+      failed: has(status.value) && status.value != 'OK' && status.value != '' && status.value != 'in progress'
+    - apiVersion: v1.edp.epam.com/v1
+      kind: KeycloakRealmComponent
+      current: has(status.value) && status.value == 'OK'
+      failed: has(status.value) && status.value != 'OK' && status.value != '' && status.value != 'in progress'
+    - apiVersion: v1.edp.epam.com/v1
+      kind: KeycloakAuthFlow
       current: has(status.value) && status.value == 'OK'
       failed: has(status.value) && status.value != 'OK' && status.value != '' && status.value != 'in progress'
   sourceRef:
