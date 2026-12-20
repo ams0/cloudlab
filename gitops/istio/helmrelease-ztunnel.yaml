@@ -39,7 +39,7 @@ spec:
         maxSurge: 0
         maxUnavailable: 1
     hub: docker.io/istio
-    tag: "1.30.3" # renovate: istio
+    tag: "1.30.10" # renovate: istio
     global:
       hub: docker.io/istio
-      tag: "1.30.3" # renovate: istio
+      tag: "1.30.10" # renovate: istio

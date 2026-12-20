@@ -15,6 +15,6 @@ spec:
   interval: 12h
   url: https://github.com/istio/istio
   ref:
-    tag: "1.30.3" # Renovate flux manager; grouped with the "# renovate: istio" image tags
+    tag: "1.30.10" # Renovate flux manager; grouped with the "# renovate: istio" image tags
   sparseCheckout:
     - manifests/charts

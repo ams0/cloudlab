@@ -32,7 +32,7 @@ spec:
     profile: ambient
     global:
       hub: docker.io/istio
-      tag: "1.30.3" # renovate: istio
+      tag: "1.30.10" # renovate: istio
     pilot:
       # Single-node cluster: the node lacks CPU headroom to run two istiod
       # pods at once. Default rolling-update surge keeps the old pod while
