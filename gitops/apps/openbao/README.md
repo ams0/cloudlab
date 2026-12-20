@@ -133,6 +133,20 @@ break-glass path if Keycloak is down.
 Writing `ssh/roles/warpgate` replaces the whole role — always resend every
 field, not just the one you are changing.
 
+## Home cluster External Secrets Operator (2026-12-20)
+
+The home cluster (Omni/Talos, ams0/home repo) reads secrets from here:
+
+| Object | Value |
+|---|---|
+| Secrets engine | `kv/` (KV v2); home secrets under `kv/home/*` |
+| Auth | `jwt-home/` (JWT): validates the home cluster's service-account tokens with its public signing key (`jwt_validation_pubkeys`), so OpenBao never contacts the home cluster |
+| Role | `eso-home`: `bound_subject=system:serviceaccount:external-secrets:openbao-auth`, `bound_audiences=openbao`, token TTL 15m |
+| Policy | `eso-home`: read `kv/data/home/*`, read/list `kv/metadata/home/*` |
+
+Configured by `scripts/openbao-eso-home.sh` in the home repo (idempotent;
+rerun after rebuilding the home cluster, which rotates its signing key).
+
 ## Current state (2026-11-16)
 
 All of the above is applied. Warpgate side (lives in Warpgate's database, not Git):
