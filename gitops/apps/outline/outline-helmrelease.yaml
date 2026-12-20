@@ -17,7 +17,7 @@ spec:
       chart: outline
       # Pinned. This previously tracked the channel and moved on its own, which
       # is how it ended up on a chart whose Redis subchart no longer pulled.
-      version: "0.9.4"
+      version: "0.9.5"
       sourceRef:
         kind: HelmRepository
         name: outline
