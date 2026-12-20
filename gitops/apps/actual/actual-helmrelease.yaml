@@ -15,7 +15,7 @@ spec:
       chart: actualbudget
       # Pinned rather than floating: on a single node an unattended chart bump
       # can change the rollout strategy underneath a SQLite app (see below).
-      version: "1.9.5"
+      version: "1.9.6"
       sourceRef:
         kind: HelmRepository
         name: actual
