@@ -34,7 +34,7 @@ spec:
       # 0.2.1 logs "Database migrations complete" and creates all 54 tables
       # against the same database. The chart is current at 0.1.11; only its
       # appVersion lags the app.
-      tag: "0.2.1" # renovate: datasource=docker depName=block/buzz
+      tag: "0.3.0" # renovate: datasource=docker depName=block/buzz
 
     # The wss:// URL clients dial. Also derives mediaBaseUrl (https://<host>/media).
     relayUrl: wss://buzz.vps.kubespaces.cloud
