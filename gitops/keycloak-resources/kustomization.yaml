@@ -18,3 +18,4 @@ resources:
   - pbs-client.yaml
   - netbox-client.yaml
   - headlamp-client.yaml
+  - grafana-client.yaml

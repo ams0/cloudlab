@@ -1,0 +1,64 @@
+---
+# OIDC client for Grafana on the home Talos cluster (https://grafana.home.ams0.org,
+# managed by the ams0 home repo). Confidential, authorization code + PKCE.
+# Grafana maps the `groups` claim to roles: grafana-admins -> Grafana server
+# admin, anyone else in the realm -> Viewer.
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClient
+metadata:
+  name: grafana
+  namespace: keycloak-operator
+spec:
+  clientId: grafana
+  name: Grafana (home cluster)
+  description: Grafana login on the home cluster (confidential client, authorization code)
+  realmRef:
+    name: kubespaces
+    kind: KeycloakRealm
+  enabled: true
+  protocol: openid-connect
+  public: false
+  standardFlowEnabled: true
+  implicitFlowEnabled: false
+  directAccess: false
+  # Created by roles/flux from vault_grafana_oidc_client_secret; the home repo
+  # holds the same value in OpenBao kv/home/grafana.
+  secret: "$grafana-oidc:clientSecret"
+  webUrl: https://grafana.home.ams0.org
+  redirectUris:
+    - https://grafana.home.ams0.org/login/generic_oauth
+  webOrigins:
+    - https://grafana.home.ams0.org
+  attributes:
+    post.logout.redirect.uris: https://grafana.home.ams0.org/login
+    pkce.code.challenge.method: S256
+  defaultClientScopes:
+    - basic
+    - acr
+    - profile
+    - email
+    - roles
+    - web-origins
+  protocolMappers:
+    - name: groups
+      protocol: openid-connect
+      protocolMapper: oidc-group-membership-mapper
+      config:
+        claim.name: groups
+        full.path: "false"
+        id.token.claim: "true"
+        access.token.claim: "true"
+        userinfo.token.claim: "true"
+---
+# Members become Grafana server admins on the home cluster.
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmGroup
+metadata:
+  name: grafana-admins
+  namespace: keycloak-operator
+spec:
+  name: grafana-admins
+  description: Grafana server admin on the home cluster
+  realmRef:
+    name: kubespaces
+    kind: KeycloakRealm
