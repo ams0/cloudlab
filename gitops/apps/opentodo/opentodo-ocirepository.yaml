@@ -13,4 +13,4 @@ spec:
   # The chart version IS the app version (chart 1.5.0 runs image 1.5.0).
   # Pinned: no down-migrations, so back up before bumping.
   ref:
-    tag: "1.26.0"
+    tag: "1.28.0"
