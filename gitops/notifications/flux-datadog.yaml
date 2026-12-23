@@ -3,7 +3,9 @@
 # cluster:vps; the Datadog monitor "[Flux] reconciliation errors" emails
 # alessandro@kubespaces.io. Event sources must name each namespace: add a line
 # when Flux objects appear in a new namespace.
-apiVersion: notification.toolkit.fluxcd.io/v1
+# v1beta3, not v1: this cluster's Flux 2.7 doesn't serve v1 for these kinds, and
+# the failed dry-run blocks the whole sync (Renovate rule in renovate.json).
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
 kind: Provider
 metadata:
   name: datadog
@@ -14,7 +16,7 @@ spec:
   secretRef:
     name: datadog-flux
 ---
-apiVersion: notification.toolkit.fluxcd.io/v1
+apiVersion: notification.toolkit.fluxcd.io/v1beta3
 kind: Alert
 metadata:
   name: datadog-errors

@@ -87,6 +87,17 @@
       ],
       "groupName": "istio",
       "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/"
+    },
+    {
+      "description": "Flux Alert/Provider apiVersion: v1 isn't served by this cluster's Flux 2.7 and a bump blocks the whole sync (2026-12-19 to 23). Remove after upgrading Flux.",
+      "matchDatasources": [
+        "kubernetes-api"
+      ],
+      "matchDepNames": [
+        "Alert",
+        "Provider"
+      ],
+      "enabled": false
     }
   ],
   "branchConcurrentLimit": 0
