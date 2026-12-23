@@ -29,7 +29,7 @@ spec:
   values:
     image:
       # Chart 2.1.0 pins appVersion v1.2.0; track the current release instead.
-      tag: v1.4.6 # renovate: datasource=docker depName=ghcr.io/gethomepage/homepage
+      tag: v1.13.2 # renovate: datasource=docker depName=ghcr.io/gethomepage/homepage
 
     # Homepage v1.x refuses any request whose Host header is not listed here.
     # Traefik forwards the original Host, so this must match the public name.
