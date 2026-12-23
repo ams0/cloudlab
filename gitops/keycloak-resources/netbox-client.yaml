@@ -1,7 +1,6 @@
 ---
 # OIDC client for the HOME NetBox (https://netbox.home.ams0.org, on the home Talos
-# cluster, managed by the ams0 home repo; LAN and tailnet only). The ts.net URLs are
-# the old LXC, kept until it is destroyed. NetBox uses python-social-auth's generic OIDC backend, so
+# cluster, managed by the ams0 home repo; LAN and tailnet only). NetBox uses python-social-auth's generic OIDC backend, so
 # the callback is /oauth/complete/oidc/ (the backend name, not the IdP's).
 # Authorization: members of Keycloak group netbox-admins become NetBox
 # superusers through a custom social-auth pipeline step in the home repo;
@@ -30,12 +29,10 @@ spec:
   webUrl: https://netbox.home.ams0.org
   redirectUris:
     - https://netbox.home.ams0.org/oauth/complete/oidc/
-    - https://netbox.rhino-butterfly.ts.net/oauth/complete/oidc/
   webOrigins:
     - https://netbox.home.ams0.org
-    - https://netbox.rhino-butterfly.ts.net
   attributes:
-    post.logout.redirect.uris: https://netbox.home.ams0.org##https://netbox.rhino-butterfly.ts.net
+    post.logout.redirect.uris: https://netbox.home.ams0.org
   defaultClientScopes:
     - basic
     - acr
