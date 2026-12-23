@@ -1,0 +1,104 @@
+#!/bin/bash
+# Managed by Ansible (roles/restic). Run it with: systemctl start cloudlab-backup
+# Exports what can't be copied while running (databases, Vault, etcd) to a
+# staging directory, then sends that plus the app volumes to restic.
+set -euo pipefail
+
+STAGE={{ restic_stage_dir }}
+VOLUMES={{ restic_volumes_dir }}
+
+# Called by systemd after every run, also when it failed or timed out
+if [ "${1:-}" = report ]; then
+  if [ "${SERVICE_RESULT:-}" = success ]; then q="status=up&msg=OK"; else q="status=down&msg=${SERVICE_RESULT:-unknown}"; fi
+  # URL via stdin: it contains the push token
+  echo "url = \"${KUMA_PUSH_URL}?${q}\"" | curl -fsS -m 20 --retry 3 -o /dev/null -K -
+  exit
+fi
+
+log() { echo "$*"; }
+kc() { k0s kubectl "$@" </dev/null; }
+
+rm -rf "$STAGE"
+install -d -m 0700 "$STAGE"/{postgres,sqlite,mariadb,openbao,k0s}
+trap 'rm -rf "$STAGE"' EXIT
+
+# --- Postgres (CloudNativePG): one uncompressed dump per database, so restic
+# can deduplicate; plus roles.
+mapfile -t clusters < <(kc get clusters.postgresql.cnpg.io -A \
+  -o jsonpath='{range .items[*]}{.metadata.namespace}{" "}{.status.currentPrimary}{"\n"}{end}')
+[ -n "${clusters[*]}" ] || { log "no Postgres clusters found"; exit 1; }
+for entry in "${clusters[@]}"; do
+  read -r ns pod <<<"$entry"
+  [ -n "$pod" ] || { log "Postgres in $ns has no primary"; exit 1; }
+  pg() { kc exec -n "$ns" "$pod" -c postgres -- "$@"; }
+  pg pg_dumpall -U postgres --globals-only > "$STAGE/postgres/$ns.globals.sql"
+  dbs=$(pg psql -U postgres -Atc "select datname from pg_database where not datistemplate and datname <> 'postgres'")
+  [ -n "$dbs" ] || { log "Postgres in $ns has no databases"; exit 1; }
+  for db in $dbs; do
+    pg pg_dump -U postgres -Fc -Z0 "$db" > "$STAGE/postgres/$ns.$db.dump"
+    [ "$(head -c 5 "$STAGE/postgres/$ns.$db.dump")" = PGDMP ] || { log "bad dump: $ns/$db"; exit 1; }
+    log "postgres $ns/$db"
+  done
+done
+
+# --- Uptime Kuma: embedded MariaDB
+kc exec -n uptime-kuma deploy/uptime-kuma-uptime-kuma -- \
+  mariadb-dump -S data/run/mariadb.sock --single-transaction --skip-extended-insert kuma > "$STAGE/mariadb/uptime-kuma.sql"
+tail -n 1 "$STAGE/mariadb/uptime-kuma.sql" | grep -q '^-- Dump completed' || { log "bad dump: uptime-kuma"; exit 1; }
+log "mariadb uptime-kuma"
+
+# --- SQLite: consistent copy of every database file found in the volumes
+python3 - "$VOLUMES" "$STAGE/sqlite" <<'PY'
+import os, sqlite3, sys
+root, out = sys.argv[1:]
+for folder, dirs, files in os.walk(root):
+    dirs[:] = [d for d in dirs if "-database-cluster-" not in d]
+    for name in files:
+        path = os.path.join(folder, name)
+        if not os.path.isfile(path):
+            continue  # sockets
+        with open(path, "rb") as f:
+            if f.read(15) != b"SQLite format 3":
+                continue
+        target = os.path.join(out, os.path.relpath(path, root))
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        src, dst = sqlite3.connect(f"file:{path}?mode=ro", uri=True, timeout=60), sqlite3.connect(target)
+        src.backup(dst)
+        if dst.execute("pragma quick_check").fetchone()[0] != "ok":
+            sys.exit(f"bad copy: {path}")
+        src.close(); dst.close()
+        print("sqlite", os.path.relpath(path, root))
+PY
+
+# --- OpenBao: its store has no online export, so copy until nothing changed
+# during the copy. Unreadable without vault_openbao_unseal_key.
+bao=$(echo "$VOLUMES"/*_openbao_data-openbao-openbao-0)
+fingerprint() { (cd "$1" && find . -type f -print0 | sort -z | xargs -0 sha256sum); }
+copied=
+for _ in $(seq 20); do
+  rm -rf "$STAGE/openbao/data"
+  before=$(fingerprint "$bao") || { sleep 3; continue; }
+  cp -a "$bao" "$STAGE/openbao/data" || { sleep 3; continue; }
+  if [ "$before" = "$(fingerprint "$bao")" ] && [ "$before" = "$(fingerprint "$STAGE/openbao/data")" ]; then copied=1; break; fi
+  sleep 3
+done
+[ -n "$copied" ] || { log "OpenBao kept changing, no consistent copy"; exit 1; }
+log "openbao"
+
+# --- Cluster state: etcd (all objects, Secrets included), CA and k0s config
+k0s backup --save-path "$STAGE/k0s" >/dev/null
+gunzip "$STAGE"/k0s/*.tar.gz
+mv "$STAGE"/k0s/*.tar "$STAGE/k0s/k0s-backup.tar"
+log "k0s"
+
+# --- Send. Live database files are left out: the exports above replace them.
+restic unlock
+restic backup --host cloudlab --tag nightly \
+  --exclude "$VOLUMES/*-database-cluster-*" \
+  --exclude "$bao" \
+  --exclude "$VOLUMES/*_uptime-kuma_*/mariadb" \
+  --exclude "$VOLUMES/*_uptime-kuma_*/run" \
+  "$STAGE" "$VOLUMES" /etc
+restic forget --host cloudlab --tag nightly {{ restic_keep }} --prune
+# Sundays also re-read a tenth of the stored data
+if [ "$(date +%u)" = 7 ]; then restic check --read-data-subset=10%; else restic check; fi

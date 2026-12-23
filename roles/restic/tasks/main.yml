@@ -1,0 +1,60 @@
+---
+- name: Install restic
+  apt:
+    name: restic
+    state: present
+
+- name: Create restic config directory
+  file:
+    path: /etc/restic
+    state: directory
+    mode: "0700"
+
+- name: Deploy restic credentials
+  template:
+    src: cloudlab.env.j2
+    dest: /etc/restic/cloudlab.env
+    mode: "0600"
+  no_log: true
+
+- name: Deploy backup script
+  template:
+    src: cloudlab-backup.sh.j2
+    dest: /usr/local/sbin/cloudlab-backup
+    mode: "0755"
+    validate: bash -n %s
+
+- name: Deploy backup service and timer
+  template:
+    src: "{{ item }}.j2"
+    dest: "/etc/systemd/system/{{ item }}"
+    mode: "0644"
+  loop:
+    - cloudlab-backup.service
+    - cloudlab-backup.timer
+  notify: Reload systemd
+
+# Only here, never in the nightly job: if the repository goes missing, that must
+# raise an alert rather than quietly start an empty one.
+- name: Check for the restic repository
+  shell: set -a; . /etc/restic/cloudlab.env; restic cat config
+  args:
+    executable: /bin/bash
+  register: restic_repo
+  changed_when: false
+  failed_when: false
+  no_log: true
+
+- name: Initialise the restic repository  # refuses if one exists
+  shell: set -a; . /etc/restic/cloudlab.env; restic init
+  args:
+    executable: /bin/bash
+  when: restic_repo.rc != 0
+  no_log: true
+
+- name: Enable the nightly backup
+  systemd:
+    name: cloudlab-backup.timer
+    enabled: yes
+    state: started
+    daemon_reload: yes

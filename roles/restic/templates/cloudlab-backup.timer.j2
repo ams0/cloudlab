@@ -1,0 +1,10 @@
+# Managed by Ansible (roles/restic)
+[Unit]
+Description=Nightly cloudlab backup
+
+[Timer]
+OnCalendar={{ restic_schedule }}
+Persistent=true
+
+[Install]
+WantedBy=timers.target

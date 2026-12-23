@@ -1,0 +1,16 @@
+# Managed by Ansible (roles/restic)
+[Unit]
+Description=Back up cloudlab to the home nas
+Wants=network-online.target
+After=network-online.target tailscaled.service k0scontroller.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/restic/cloudlab.env
+ExecStart=/usr/local/sbin/cloudlab-backup
+ExecStopPost=/usr/local/sbin/cloudlab-backup report
+TimeoutStartSec=3h
+Nice=10
+IOSchedulingClass=idle
+PrivateTmp=true
+UMask=0077

@@ -1,0 +1,12 @@
+---
+# Nightly encrypted backup to the home nas (RustFS, S3) over Tailscale.
+restic_repository: "s3:http://nas.rhino-butterfly.ts.net:9000/cloudlab-backup"
+restic_password: "{{ vault_restic_password }}"
+restic_s3_access_key: "{{ vault_restic_s3_access_key }}"
+restic_s3_secret_key: "{{ vault_restic_s3_secret_key }}"
+# Uptime Kuma push monitor on the nas: alerts when no good backup in 26 hours
+restic_kuma_push_url: "http://nas.rhino-butterfly.ts.net:3001/api/push/{{ vault_restic_kuma_push_token }}"
+restic_schedule: "*-*-* 02:30:00"  # UTC
+restic_keep: "--keep-daily 14 --keep-weekly 8 --keep-monthly 6"
+restic_stage_dir: /var/lib/cloudlab-backup
+restic_volumes_dir: /opt/local-path-provisioner

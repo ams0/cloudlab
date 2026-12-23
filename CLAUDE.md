@@ -100,7 +100,8 @@ roles/               — 15 Ansible roles orchestrated by site.yml
   traefik/           — Reverse proxy (host-level, Docker-based)
   tailscale/         — Mesh VPN client
   sshfs/             — Remote filesystem mounts
-  borg/              — BorgBackup for host-level backups
+  borg/              — BorgBackup for host-level backups (failing; superseded by restic)
+  restic/            — Nightly backup of databases, volumes and cluster state to the home nas
   datadog/           — Monitoring agent
   alloy/             — Grafana Alloy log shipper (Docker, host logs → Loki)
   k0s/               — Kubernetes distribution
@@ -126,7 +127,7 @@ gitops/              — All Kubernetes manifests, Flux-managed
   gateway-api/       — Gateway API CRDs
   local-path-provisioner/ — Storage provisioner for single-node
   argocd/            — ArgoCD (alternative GitOps)
-  velero/            — Backup and disaster recovery
+  velero/            — Disabled; backups are done by roles/restic
   flux-receiver/     — Webhook receiver config
   system/            — Empty placeholder kustomization (resources: [])
 charts/              — Local Helm charts (alarik, forgejo-runner); alarik is published to GHCR by CI

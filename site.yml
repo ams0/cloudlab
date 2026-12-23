@@ -39,6 +39,8 @@
       tags: [k0s, kubernetes]
     - role: flux
       tags: [flux, gitops]
+    - role: restic
+      tags: [restic, backup]
     - role: flux-webhook
       tags: [flux-webhook, gitops]
     - role: claude-code
