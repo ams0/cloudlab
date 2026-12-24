@@ -60,7 +60,7 @@ spec:
           # Pinned by digest, not tag: the spec requires it for anything
           # that runs with an nsec, and rejects :latest outright.
           # Rebuilt by .github/workflows/buzz-agent-image.yml.
-          image: ghcr.io/ams0/buzz-agent-claude@sha256:32b23faa10a76b14130946e2960832d85c6028797c9a1873391a1a3e57d0aac8
+          image: ghcr.io/ams0/buzz-agent-claude@sha256:c6b16924e182e79525faf144a9cf3692e81d94eea8994e215c940367297d9399
           imagePullPolicy: IfNotPresent
           securityContext:
             allowPrivilegeEscalation: false
