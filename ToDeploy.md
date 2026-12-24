@@ -13,7 +13,6 @@
 - [ ] https://github.com/xataio/xata
 - [ ] Loki Simple distributed
 - [ ] Falco
-- [X] Backstage
 - [ ] [OneUptime](https://helm-chart.oneuptime.com/)
 - [ ] [Eclipse Che](https://eclipse.dev/che/docs/stable/administration-guide/preparing-the-installation/)
 - [ ] [Apache Ozone](https://ozone.apache.org/)

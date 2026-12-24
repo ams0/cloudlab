@@ -109,13 +109,6 @@ http:
       tls:
         certResolver: letsencrypt
 
-    backstage:
-      rule: "Host(`backstage.vps.kubespaces.cloud`)"
-      entryPoints: [websecure]
-      service: backend-service
-      tls:
-        certResolver: letsencrypt
-
     wekan:
       rule: "Host(`wekan.vps.kubespaces.cloud`)"
       entryPoints: [websecure]

@@ -42,7 +42,6 @@ resources:
   - buzz
   - buzz-agent
 #  - rustfs         # rebuild: off
-#  - backstage      # rebuild: off
 #  - atlantis       # rebuild: off
 
 # Off before the reset — reason still applies:

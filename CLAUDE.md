@@ -61,7 +61,6 @@ git push → Flux CD (gitops/** changes) → Reconciles Kubernetes resources eve
 
 Workflows in `.github/workflows/`:
 - `deploy.yml` — runs Ansible on `roles/**` or `ingress/**` changes, **plus a 6-hourly schedule** and manual dispatch (optional `tags`/`limit` inputs). Reaches the host over Tailscale.
-- `backstage-image.yml` — builds/pushes `ghcr.io/ams0/backstage` on `gitops/apps/backstage/src/**` changes.
 - `helm-chart.yml` — packages and pushes `charts/alarik` to `oci://ghcr.io/ams0` on `charts/alarik/**` changes.
 
 Flux watches `gitops/**` directly from the Git repo; `flux-webhook` (Ansible role + `gitops/flux-receiver/`) gives GitHub a receiver for push-triggered reconciliation instead of waiting for the interval.
@@ -130,7 +129,7 @@ gitops/              — All Kubernetes manifests, Flux-managed
   flux-receiver/     — Webhook receiver config
   system/            — Empty placeholder kustomization (resources: [])
 charts/              — Local Helm charts (alarik, forgejo-runner); alarik is published to GHCR by CI
-.github/workflows/   — Ansible deploy, Backstage image build, Helm chart push
+.github/workflows/   — Ansible deploy, Buzz Agent image build, Helm chart push
 ```
 
 Anything under `gitops/` only reaches the cluster if it is reachable from `gitops/kustomization.yaml` (which pulls in `gitops/apps/kustomization.yaml` for apps).
@@ -210,7 +209,7 @@ spec:
     # ... app-specific values
 ```
 
-Service naming: Helm produces `<release-name>-<chart-name>`, e.g. release `backstage` + chart `backstage` = service `backstage-backstage`.
+Service naming: Helm produces `<release-name>-<chart-name>`, e.g. release `outline` + chart `outline` = service `outline-outline`.
 
 ### Chart Sources
 
@@ -255,7 +254,7 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-        - name: {release}-{chart}    # e.g. backstage-backstage
+        - name: {release}-{chart}    # e.g. outline-outline
           port: {service-port}        # varies: 80, 7007, 5678, 8080, 3000, etc.
 ```
 
@@ -306,7 +305,7 @@ spec:
 
 CNPG auto-generates a secret named `{release}-{chart}-cluster-app` containing `host`, `port`, `dbname`, `user`, `password`, and `uri`. Apps reference these via `secretKeyRef`. The read-write service is `{release}-{chart}-cluster-rw`.
 
-Apps with CNPG databases: n8n, forgejo, keycloak, authentik, coder, vikunja, outline, xwiki, backstage.
+Apps with CNPG databases: n8n, forgejo, keycloak, authentik, coder, vikunja, outline, xwiki.
 
 Exceptions:
 - **Wekan** uses MongoDB (bundled subchart, Meteor.js legacy)
@@ -403,7 +402,7 @@ GitHub Actions triggers on `roles/**` or `ingress/**` changes. Supports manual d
 `gitops/apps/kustomization.yaml` is the source of truth — check it rather than trusting this list.
 
 ### Active (uncommented in the apps kustomization)
-Keycloak, n8n, Stakater Reloader, Garage, Forgejo, Dashy, Actual, OpenClaw, Authentik, Open WebUI, Coder, Vikunja, WAHA, Omni, Tailscale, Alarik, Uptime Kuma, Outline, RustFS, Backstage, Atlantis
+Keycloak, n8n, Stakater Reloader, Garage, Forgejo, Dashy, Actual, OpenClaw, Authentik, Open WebUI, Coder, Vikunja, WAHA, Omni, Tailscale, Alarik, Uptime Kuma, Outline, RustFS, Atlantis
 
 ### Commented out
 Harbor, Minecraft, Rancher, XWiki, Wekan (resource savings); Supabase (StatefulSet immutable-field error blocking Flux); Vault (awaiting initialization)

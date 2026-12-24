@@ -152,7 +152,7 @@ Disabled in `gitops/apps/kustomization.yaml` until both hold, because a pod
 that cannot start stalls the `flux-system` Kustomization on its health check:
 
 1. **`ghcr.io/ams0/buzz-agent-claude` must be pullable.** It is currently
-   private; `ams0/backstage` is public and the repo uses no `imagePullSecrets`,
+   private, and the repo uses no `imagePullSecrets`,
    so the matching fix is to flip this package to public in its GitHub package
    settings. GitHub exposes no REST endpoint for that — it is a UI action.
 2. **`vault_buzz_claude_oauth_token` must be set**, and `site.yml --tags flux`
