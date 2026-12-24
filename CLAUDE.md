@@ -22,7 +22,7 @@ ansible-vault edit group_vars/oracle_hosts/vault.yml   # Edit secrets
 
 `ansible.cfg` sets `vault_password_file = .vault_password`, so no `--ask-vault-pass` is needed locally.
 
-Available tags (order matches `site.yml`): `common`, `packages`, `fail2ban`/`security`, `cron`, `docker`, `traefik`/`ingress`, `tailscale`, `sshfs`/`backup`, `datadog`/`monitoring`, `alloy`/`monitoring`, `k0s`/`kubernetes`, `flux`/`gitops`, `restic`/`backup`, `flux-webhook`/`gitops`, `claude-code`/`tools`
+Available tags (order matches `site.yml`): `common`, `packages`, `fail2ban`/`security`, `cron`, `docker`, `traefik`/`ingress`, `tailscale`,  `datadog`/`monitoring`, `alloy`/`monitoring`, `k0s`/`kubernetes`, `flux`/`gitops`, `restic`/`backup`, `flux-webhook`/`gitops`, `claude-code`/`tools`
 
 ### Terraform
 ```bash
@@ -98,7 +98,6 @@ roles/               — 15 Ansible roles orchestrated by site.yml
   docker/            — Container runtime
   traefik/           — Reverse proxy (host-level, Docker-based)
   tailscale/         — Mesh VPN client
-  sshfs/             — Remote filesystem mounts
   restic/            — Nightly backup of databases, volumes and cluster state to the home nas
   datadog/           — Monitoring agent
   alloy/             — Grafana Alloy log shipper (Docker, host logs → Loki)

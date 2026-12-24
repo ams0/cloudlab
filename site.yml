@@ -27,8 +27,6 @@
       tags: [traefik, ingress]
     - role: tailscale
       tags: [tailscale]
-    - role: sshfs
-      tags: [sshfs, backup]
     - role: datadog
       tags: [datadog, monitoring]
     - role: alloy
