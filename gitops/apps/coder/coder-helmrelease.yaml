@@ -15,7 +15,7 @@ spec:
   chart:
     spec:
       chart: coder
-      version: "2.35.12" # renovate: datasource=helm depName=coder registryUrl=https://helm.coder.com/v2
+      version: "2.40.4" # renovate: datasource=helm depName=coder registryUrl=https://helm.coder.com/v2
       sourceRef:
         kind: HelmRepository
         name: coder
