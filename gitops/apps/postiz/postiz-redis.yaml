@@ -19,7 +19,7 @@ spec:
     spec:
       containers:
         - name: redis
-          image: redis:7.4-alpine # renovate: datasource=docker depName=redis
+          image: redis:8.12-alpine # renovate: datasource=docker depName=redis
           args: ["--save", "", "--appendonly", "no", "--maxmemory", "96mb", "--maxmemory-policy", "allkeys-lru"]
           ports:
             - name: redis
