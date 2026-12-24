@@ -27,7 +27,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: temporal
-          image: temporalio/temporal:1.10.2 # renovate: datasource=docker depName=temporalio/temporal
+          image: temporalio/temporal:1.11.0 # renovate: datasource=docker depName=temporalio/temporal
           args:
             - server
             - start-dev
