@@ -32,4 +32,4 @@ spec:
     profile: ambient
     global:
       hub: docker.io/istio
-      tag: "1.30.10" # renovate: istio
+      tag: "1.32.2" # renovate: istio
