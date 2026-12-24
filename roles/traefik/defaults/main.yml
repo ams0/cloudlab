@@ -20,8 +20,8 @@ traefik_backend_domains:
   - helix.vps.kubespaces.cloud
   - rancher.vps.kubespaces.cloud
 
-# Dashboard basic auth (generate with: htpasswd -nbB admin password)
-traefik_dashboard_auth: "admin:$$2y$$05$$ZV29JTIroQmmo/bRLamjB.zzZBO/sprB2qMCstsMTm3uQ.M9Tfipm"
+# Dashboard basic auth, from the vault (generate with: htpasswd -nB -C 10 admin)
+traefik_dashboard_auth: "{{ vault_traefik_dashboard_auth }}"
 
 # Fail2ban configuration
 traefik_fail2ban_enabled: true

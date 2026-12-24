@@ -32,6 +32,7 @@
     owner: ubuntu
     group: ubuntu
     mode: '0600'   # contains the dashboard basic-auth hash
+  diff: false
   notify: Reload Traefik
 
 - name: Check if acme.json exists

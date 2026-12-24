@@ -14,14 +14,6 @@ http:
             maxretry: "4"
             statuscode: 400,401,403-499
 
-    # Guards the Traefik dashboard, which exposes every router, service and
-    # middleware on this host. Nothing else here is authenticated, so the
-    # dashboard must not be the one open admin surface.
-    dashboard-auth:
-      basicAuth:
-        users:
-          - "admin:$2y$05$0xFqkTDzppb9is2jdcbBqu5LxnY6/vjQRBXLnFR1v7bkGCGUQq5aO"
-
   routers:
     # Each domain gets its own router so Traefik can request
     # individual certs dynamically when new domains are added.
@@ -80,7 +72,8 @@ http:
       rule: "Host(`traefik.vps.kubespaces.cloud`)"
       entryPoints: [websecure]
       service: api@internal
-      middlewares: [dashboard-auth]
+      # Defined in docker-compose.yml.j2, with the login from the vault
+      middlewares: [dashboard-auth@docker]
       tls:
         certResolver: letsencrypt
 

@@ -67,7 +67,7 @@ Dashboard is available at: `https://traefik.vps.kubespaces.cloud`
 
 Default credentials:
 - Username: `admin`
-- Password: (configured in `traefik_dashboard_auth` variable)
+- Password: `vault_traefik_dashboard_password` in the vault
 
 ## Troubleshooting
 
