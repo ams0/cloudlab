@@ -7,3 +7,4 @@ resources:
   - uptime-kuma-pvc.yaml
   - uptime-kuma-helmrelease.yaml
   - uptime-kuma-httproute.yaml
+  - autokuma.yaml
