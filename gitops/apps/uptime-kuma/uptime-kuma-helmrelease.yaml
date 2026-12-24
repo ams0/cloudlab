@@ -27,6 +27,9 @@ spec:
     remediation:
       retries: 3
   values:
+    image:
+      # The chart ships an older version; track Uptime Kuma's own releases.
+      tag: "2.5.13" # renovate: datasource=docker depName=louislam/uptime-kuma
     volume:
       existingClaim: uptime-kuma-pvc
     strategy:
