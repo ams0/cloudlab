@@ -82,16 +82,17 @@
 
 - name: Allow incoming ports through iptables
   iptables:
+    ip_version: "{{ item.0 }}"
     chain: INPUT
     protocol: tcp
-    destination_port: "{{ item.port }}"
+    destination_port: "{{ item.1.port }}"
     jump: ACCEPT
-    comment: "{{ item.comment }}"
+    comment: "{{ item.1.comment }}"
     action: insert
     rule_num: "1"
-  loop: "{{ host_firewall_tcp_ports }}"
+  loop: "{{ ['ipv4', 'ipv6'] | product(host_firewall_tcp_ports) | list }}"
   loop_control:
-    label: "{{ item.comment }}"
+    label: "{{ item.0 }} {{ item.1.comment }}"
 
 - name: Deploy the firewall rules loaded at boot
   template:
@@ -104,7 +105,10 @@
   loop: [rules.v4, rules.v6]
 
 - name: Check that the running firewall rejects other traffic
-  command: iptables -C INPUT -j REJECT --reject-with icmp-host-prohibited
+  command: "{{ item }}"
+  loop:
+    - iptables -C INPUT -j REJECT --reject-with icmp-host-prohibited
+    - ip6tables -C INPUT -j REJECT --reject-with icmp6-adm-prohibited
   changed_when: false
   check_mode: false
 

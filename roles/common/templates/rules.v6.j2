@@ -1,6 +1,15 @@
-# Managed by Ansible (roles/common), see rules.v4
+# Managed by Ansible (roles/common), see rules.v4. ICMPv6 and DHCPv6 (546) must
+# stay open, or the server loses its IPv6 address.
 *filter
 :INPUT ACCEPT [0:0]
 :FORWARD ACCEPT [0:0]
 :OUTPUT ACCEPT [0:0]
+-A INPUT -m state --state RELATED,ESTABLISHED -j ACCEPT
+-A INPUT -p ipv6-icmp -j ACCEPT
+-A INPUT -i lo -j ACCEPT
+-A INPUT -s fe80::/10 -p udp -m udp --dport 546 -j ACCEPT
+{% for rule in host_firewall_tcp_ports %}
+-A INPUT -p tcp -m tcp --dport {{ rule.port }} -m comment --comment "{{ rule.comment }}" -j ACCEPT
+{% endfor %}
+-A INPUT -j REJECT --reject-with icmp6-adm-prohibited
 COMMIT
