@@ -53,8 +53,8 @@ spec:
             port: 5432
             database: n8n
             user: n8n
-        webhook_url: "https://n8n.vps.kubespaces.cloud"
         n8n:
+          webhook_url: "https://n8n.vps.kubespaces.cloud"
           proxy_hops: "1"
           editor_base_url: "https://n8n.vps.kubespaces.cloud"
 
