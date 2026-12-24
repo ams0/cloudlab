@@ -29,6 +29,8 @@ spec:
     - http://127.0.0.1/callback
   attributes:
     pkce.code.challenge.method: S256
+    # A stored login that isn't used for 14 days ends
+    client.offline.session.idle.timeout: "1209600"
   defaultClientScopes:
     - basic
     - acr
