@@ -1,0 +1,9 @@
+---
+# Flux itself. Renovate regenerates gotk-components.yaml when a new Flux is
+# released, and the running Flux applies it. By hand:
+#   flux install --export \
+#     --components-extra=image-reflector-controller,image-automation-controller
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - gotk-components.yaml

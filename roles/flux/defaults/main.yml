@@ -1,8 +1,8 @@
 ---
 # Flux configuration defaults
 
-# Flux CLI version
-flux_version: "v2.7.5"
+# Flux CLI on the server, and the version a new cluster starts with
+flux_version: "v2.10.2" # renovate: datasource=github-releases depName=fluxcd/flux2
 flux_arch: "arm64"
 
 # Flux namespace

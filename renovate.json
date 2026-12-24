@@ -47,6 +47,16 @@
       ],
       "depNameTemplate": "istio/istio",
       "datasourceTemplate": "github-tags"
+    },
+    {
+      "customType": "regex",
+      "description": "Versions in Ansible role defaults marked '# renovate: datasource=... depName=...'",
+      "managerFilePatterns": [
+        "/^roles/.+/defaults/main\\.yml$/"
+      ],
+      "matchStrings": [
+        "\\w+_version:\\s*\"(?<currentValue>[^\"]+)\"\\s*#\\s*renovate:\\s*datasource=(?<datasource>\\S+)\\s+depName=(?<depName>\\S+)"
+      ]
     }
   ],
   "packageRules": [
@@ -89,13 +99,19 @@
       "allowedVersions": "/^\\d+\\.\\d+\\.\\d+$/"
     },
     {
-      "description": "Flux Alert/Provider apiVersion: v1 isn't served by this cluster's Flux 2.7 and a bump blocks the whole sync (2026-12-19 to 23). Remove after upgrading Flux.",
-      "matchDatasources": [
-        "kubernetes-api"
-      ],
+      "description": "Flux: its manifest (gitops/flux-system) and the CLI version in the Ansible role move together",
       "matchDepNames": [
-        "Alert",
-        "Provider"
+        "fluxcd/flux2"
+      ],
+      "groupName": "flux"
+    },
+    {
+      "description": "gotk-components.yaml is regenerated as a whole by the flux manager; don't bump the images or APIs inside it separately",
+      "matchManagers": [
+        "kubernetes"
+      ],
+      "matchFileNames": [
+        "gitops/flux-system/gotk-components.yaml"
       ],
       "enabled": false
     }

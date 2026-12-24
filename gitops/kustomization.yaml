@@ -10,6 +10,7 @@ kind: Kustomization
 resources:
 # --- core plumbing (enabled) ---
 - namespace.yaml
+- flux-system
 - flux-receiver
 - notifications
 - gateway-api/experimental-install-v1.4.0.yaml
