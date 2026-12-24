@@ -2,6 +2,8 @@
 # Tailscale and Kubernetes add theirs when they start. Never replace this file
 # with `netfilter-persistent save`: that also saves their temporary rules, which
 # can't load at boot, and then none of these load either (2026-12-24).
+# Loaded at boot only: restarting netfilter-persistent on a running server wipes
+# the rules of Docker, Tailscale and Kubernetes.
 *filter
 :INPUT ACCEPT [0:0]
 :FORWARD ACCEPT [0:0]

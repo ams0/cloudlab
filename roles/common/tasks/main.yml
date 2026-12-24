@@ -103,6 +103,11 @@
     validate: "{{ 'iptables-restore' if item == 'rules.v4' else 'ip6tables-restore' }} --test %s"
   loop: [rules.v4, rules.v6]
 
+- name: Check that the running firewall rejects other traffic
+  command: iptables -C INPUT -j REJECT --reject-with icmp-host-prohibited
+  changed_when: false
+  check_mode: false
+
 # Trust OpenBao's SSH CA so Warpgate targets can use short-lived certificates
 # (key ID warpgate:<user>:<session> shows up in auth.log). Additive: existing
 # authorized_keys logins keep working. The cert's principal must equal the

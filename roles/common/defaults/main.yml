@@ -1,6 +1,7 @@
 ---
-# TCP ports the server accepts; everything else is rejected (Oracle's cloud
-# firewall in front has its own list).
+# TCP ports the server itself accepts over IPv4. Ports published by Docker and
+# Kubernetes NodePorts bypass this list: only Oracle's cloud firewall, which has
+# its own list, covers those.
 host_firewall_tcp_ports:
   - { port: 22, comment: "SSH" }
   - { port: 80, comment: "HTTP" }
