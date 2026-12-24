@@ -25,12 +25,11 @@ A standalone `redis-n8n` HelmRelease used to be deployed alongside this, with it
 
 | Key | Value | Notes |
 |-----|-------|-------|
-| `image.tag` | `2.15.0` | Renovate auto-update enabled |
+| `image.tag` | `3.x` | Renovate auto-update enabled |
 | `config.executions.mode` | `queue` | Enables worker-based execution (not "regular") |
 | `config.bull.redis.host` | `n8n-n8n-valkey` | Queue backend |
 | `WEBHOOK_URL` | `https://n8n.vps.kubespaces.cloud` | External webhook endpoint |
 | `N8N_PROXY_HOPS` | `1` | Behind Istio gateway |
-| `OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS` | `true` | Even manual test runs go to workers |
 | `N8N_RUNNERS_DISABLED` (worker) | `true` | Workers don't spawn sub-runners |
 | Security context | non-root, UID 1000 | Runs as unprivileged user |
 | Resource limits | 1 CPU / 1Gi memory | Requests: 100m CPU / 256Mi memory |

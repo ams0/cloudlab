@@ -35,7 +35,7 @@ spec:
         enabled: false
 
     image:
-      tag: "2.50.20" # renovate: datasource=docker depName=n8nio/n8n
+      tag: "3.7.6" # renovate: datasource=docker depName=n8nio/n8n
 
     main:
       # Database configuration
@@ -65,8 +65,6 @@ spec:
             secretKeyRef:
               name: n8n-n8n-database-cluster-app
               key: password
-        OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS:
-          value: "true"
 
       # Persistence for n8n data
       persistence:
