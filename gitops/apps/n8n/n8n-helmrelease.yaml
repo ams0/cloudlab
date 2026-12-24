@@ -35,7 +35,7 @@ spec:
         enabled: false
 
     image:
-      tag: "3.7.6" # renovate: datasource=docker depName=n8nio/n8n
+      tag: "3.8.2" # renovate: datasource=docker depName=n8nio/n8n
 
     main:
       # Database configuration
