@@ -1,8 +1,7 @@
 ---
 # OIDC client for Grafana on the home Talos cluster (https://grafana.home.ams0.org,
 # managed by the ams0 home repo). Confidential, authorization code + PKCE.
-# Grafana maps the `groups` claim to roles: grafana-admins -> Grafana server
-# admin, anyone else in the realm -> Viewer.
+# Grafana only lets members of grafana-admins in, as Grafana server admins.
 apiVersion: v1.edp.epam.com/v1
 kind: KeycloakClient
 metadata:
