@@ -38,7 +38,7 @@ spec:
 
     image:
       repository: twentycrm/twenty
-      tag: "v2.39.5" # renovate: datasource=docker depName=twentycrm/twenty
+      tag: "v2.75.0" # renovate: datasource=docker depName=twentycrm/twenty
 
     storage:
       type: local
