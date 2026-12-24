@@ -123,26 +123,6 @@
     timeout: 300
   when: k0sctl_apply.changed
 
-- name: Allow k0s API port through iptables
-  iptables:
-    chain: INPUT
-    protocol: tcp
-    destination_port: "{{ k0s_api_port }}"
-    jump: ACCEPT
-    comment: "k0s API server"
-    action: insert
-    rule_num: "1"
-
-- name: Install iptables-persistent
-  apt:
-    name: iptables-persistent
-    state: present
-    update_cache: no
-
-- name: Save iptables rules
-  shell: netfilter-persistent save
-  changed_when: false
-
 - name: Create .kube directory for user
   file:
     path: "/home/{{ ansible_user }}/.kube"

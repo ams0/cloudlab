@@ -1,0 +1,11 @@
+---
+# TCP ports the server accepts; everything else is rejected (Oracle's cloud
+# firewall in front has its own list).
+host_firewall_tcp_ports:
+  - { port: 22, comment: "SSH" }
+  - { port: 80, comment: "HTTP" }
+  - { port: 443, comment: "HTTPS" }
+  - { port: 2222, comment: "Warpgate SSH" }
+  - { port: 6443, comment: "k0s API server" }
+  - { port: 8000, comment: "Port 8000" }
+  - { port: 9000, comment: "Port 9000" }
