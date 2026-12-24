@@ -18,5 +18,6 @@ resources:
   - pbs-client.yaml
   - netbox-client.yaml
   - paperless-client.yaml
+  - mcp-client.yaml
   - headlamp-client.yaml
   - grafana-client.yaml

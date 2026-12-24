@@ -31,6 +31,7 @@ spec:
     - proxmox-admins
     - netbox-admins
     - paperless-admins
+    - mcp-admins
     - k8s-home-admins
     - grafana-admins
   # Created by roles/flux from vault_opencloud_user_password.

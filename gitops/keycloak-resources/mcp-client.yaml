@@ -1,0 +1,117 @@
+---
+# MCP gateway on the HOME Talos cluster (ams0 home repo, apps/mcp; LAN and tailnet
+# only). Two clients, so a token for one is never valid for the other.
+#
+# `mcp`: used by MCP clients such as Claude Code. Public client with PKCE: they run on
+# the user's machine and can't keep a secret. Keycloak accepts any port for the
+# loopback addresses below, and nothing else.
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClient
+metadata:
+  name: mcp
+  namespace: keycloak-operator
+spec:
+  clientId: mcp
+  name: MCP gateway (home)
+  description: Login for MCP clients such as Claude Code (public client, PKCE)
+  realmRef:
+    name: kubespaces
+    kind: KeycloakRealm
+  enabled: true
+  protocol: openid-connect
+  public: true
+  standardFlowEnabled: true
+  implicitFlowEnabled: false
+  directAccess: false
+  webUrl: https://mcp.home.ams0.org
+  redirectUris:
+    - http://localhost/callback
+    - http://127.0.0.1/callback
+  attributes:
+    pkce.code.challenge.method: S256
+  defaultClientScopes:
+    - basic
+    - acr
+    - profile
+    - email
+    - roles
+  optionalClientScopes:
+    - offline_access
+  protocolMappers:
+    # The gateway only accepts tokens issued for this address.
+    - name: mcp-audience
+      protocol: openid-connect
+      protocolMapper: oidc-audience-mapper
+      config:
+        included.custom.audience: https://mcp.home.ams0.org/mcp
+        id.token.claim: "false"
+        access.token.claim: "true"
+    - name: groups
+      protocol: openid-connect
+      protocolMapper: oidc-group-membership-mapper
+      config:
+        claim.name: groups
+        full.path: "false"
+        id.token.claim: "true"
+        access.token.claim: "true"
+        userinfo.token.claim: "true"
+---
+# `mcp-ui`: the gateway's admin UI (https://mcp-ui.home.ams0.org).
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakClient
+metadata:
+  name: mcp-ui
+  namespace: keycloak-operator
+spec:
+  clientId: mcp-ui
+  name: MCP gateway UI (home)
+  description: Admin UI of the home MCP gateway (confidential client, authorization code)
+  realmRef:
+    name: kubespaces
+    kind: KeycloakRealm
+  enabled: true
+  protocol: openid-connect
+  public: false
+  standardFlowEnabled: true
+  implicitFlowEnabled: false
+  directAccess: false
+  # Created by roles/flux from vault_mcp_ui_oidc_client_secret; the home repo holds
+  # the same value in OpenBao kv/home/mcp.
+  secret: "$mcp-ui-oidc:clientSecret"
+  webUrl: https://mcp-ui.home.ams0.org
+  redirectUris:
+    - https://mcp-ui.home.ams0.org/oauth/callback
+  webOrigins:
+    - https://mcp-ui.home.ams0.org
+  attributes:
+    pkce.code.challenge.method: S256
+  defaultClientScopes:
+    - basic
+    - acr
+    - profile
+    - email
+    - roles
+    - web-origins
+  protocolMappers:
+    - name: groups
+      protocol: openid-connect
+      protocolMapper: oidc-group-membership-mapper
+      config:
+        claim.name: groups
+        full.path: "false"
+        id.token.claim: "true"
+        access.token.claim: "true"
+        userinfo.token.claim: "true"
+---
+# Members can use every tool behind the gateway and change its config in the UI.
+apiVersion: v1.edp.epam.com/v1
+kind: KeycloakRealmGroup
+metadata:
+  name: mcp-admins
+  namespace: keycloak-operator
+spec:
+  name: mcp-admins
+  description: Use and manage the home MCP gateway
+  realmRef:
+    name: kubespaces
+    kind: KeycloakRealm

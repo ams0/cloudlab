@@ -612,6 +612,18 @@
   no_log: true
   when: vault_paperless_oidc_client_secret | default('') | trim | length > 0
 
+# Client secret for the "mcp-ui" KeycloakClient (gitops/keycloak-resources/
+# mcp-client.yaml). The home repo holds the same value in OpenBao kv/home/mcp.
+- name: Create mcp-ui OIDC client secret
+  shell: |
+    kubectl -n keycloak-operator create secret generic mcp-ui-oidc \
+      --from-literal=clientSecret={{ vault_mcp_ui_oidc_client_secret | quote }} \
+      --dry-run=client -o yaml | kubectl apply -f -
+  register: mcp_ui_oidc_secret
+  changed_when: "'configured' in mcp_ui_oidc_secret.stdout or 'created' in mcp_ui_oidc_secret.stdout"
+  no_log: true
+  when: vault_mcp_ui_oidc_client_secret | default('') | trim | length > 0
+
 # Client secret for the "headlamp" KeycloakClient (gitops/keycloak-resources/
 # headlamp-client.yaml reads it as $headlamp-oidc:clientSecret). The home repo
 # holds the same value as SOPS secret headlamp/headlamp-oidc.
