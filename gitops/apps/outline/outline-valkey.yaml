@@ -32,7 +32,7 @@ spec:
         runAsNonRoot: true
       containers:
         - name: valkey
-          image: valkey/valkey:8-alpine # renovate: datasource=docker depName=valkey/valkey
+          image: valkey/valkey:9-alpine # renovate: datasource=docker depName=valkey/valkey
           imagePullPolicy: IfNotPresent
           # The outline chart refuses to render an external Redis without a
           # password, so Valkey requires one. Cache and ephemeral websocket
