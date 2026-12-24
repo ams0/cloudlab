@@ -39,6 +39,8 @@
       tags: [flux, gitops]
     - role: restic
       tags: [restic, backup]
+    - role: uptime-kuma
+      tags: [uptime-kuma, monitoring]
     - role: flux-webhook
       tags: [flux-webhook, gitops]
     - role: claude-code

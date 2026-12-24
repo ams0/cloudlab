@@ -1,0 +1,31 @@
+---
+- name: Require the AutoKuma token
+  fail:
+    msg: "Run scripts/save-uptime-kuma-token.sh first."
+  when: uptime_kuma_auth_token | length == 0
+
+- name: Create the AutoKuma secret
+  command:
+    cmd: kubectl apply --server-side --force-conflicts -f -
+    stdin: "{{ manifest | to_json }}"
+  vars:
+    files: >-
+      {%- set out = {} -%}
+      {%- for id, entity in uptime_kuma_entities.items() -%}
+      {%- set _ = out.update({id ~ '.json': entity | to_json}) -%}
+      {%- endfor -%}
+      {{ out }}
+    manifest:
+      apiVersion: v1
+      kind: Secret
+      metadata: {name: autokuma, namespace: uptime-kuma}
+      stringData: "{{ files | combine({'auth-token': uptime_kuma_auth_token}) }}"
+  changed_when: false
+  no_log: true
+
+# The files are mounted one by one, so a running pod doesn't see changes.
+- name: Restart AutoKuma to read the new settings
+  shell: kubectl -n uptime-kuma rollout restart deployment/autokuma
+  register: autokuma_restart
+  failed_when: autokuma_restart.rc != 0 and 'NotFound' not in autokuma_restart.stderr
+  changed_when: autokuma_restart.rc == 0

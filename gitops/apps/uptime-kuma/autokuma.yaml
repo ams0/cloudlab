@@ -1,0 +1,80 @@
+---
+# AutoKuma creates the monitors and alert channels in Uptime Kuma. They are
+# declared in roles/uptime-kuma, which also makes the `autokuma` secret.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: autokuma-data
+  namespace: uptime-kuma
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 100Mi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autokuma
+  namespace: uptime-kuma
+  labels:
+    app: autokuma
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: autokuma
+  template:
+    metadata:
+      labels:
+        app: autokuma
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      containers:
+        - name: autokuma
+          image: ghcr.io/bigboot/autokuma:2.0.0
+          env:
+            - name: AUTOKUMA__KUMA__URL
+              value: http://uptime-kuma-uptime-kuma:3001
+            - name: AUTOKUMA__KUMA__AUTH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: autokuma
+                  key: auth-token
+            - name: AUTOKUMA__DOCKER__ENABLED
+              value: "false"
+            - name: AUTOKUMA__FILES__ENABLED
+              value: "true"
+            - name: AUTOKUMA__STATIC_MONITORS
+              value: /monitors
+            - name: AUTOKUMA__ON_DELETE
+              value: delete
+            - name: AUTOKUMA__TAG_NAME
+              value: AutoKuma
+          securityContext:
+            allowPrivilegeEscalation: false
+          resources:
+            requests:
+              cpu: 5m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          # One by one, because a whole mounted secret also holds hidden copies
+          # of every file, which AutoKuma could read as extra monitors.
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: entities, mountPath: /monitors/notify-email.json, subPath: notify-email.json, readOnly: true}
+            - {name: entities, mountPath: /monitors/notify-slack.json, subPath: notify-slack.json, readOnly: true}
+            - {name: entities, mountPath: /monitors/home-alive.json, subPath: home-alive.json, readOnly: true}
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: autokuma-data
+        - name: entities
+          secret:
+            secretName: autokuma

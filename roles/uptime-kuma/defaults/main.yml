@@ -1,0 +1,43 @@
+---
+# What Uptime Kuma on the VPS watches. AutoKuma (gitops/apps/uptime-kuma) reads
+# these; the key is its ID, and each one needs a mount in autokuma.yaml.
+uptime_kuma_auth_token: "{{ vault_uptime_kuma_auth_token | default('') }}"
+
+uptime_kuma_entities:
+  notify-email:
+    type: notification
+    name: Email (alessandro@kubespaces.io)
+    active: true
+    is_default: true
+    config:
+      type: smtp
+      applyExisting: false  # Kuma stores this; without it AutoKuma re-saves forever
+      smtpHost: smtp.gmail.com
+      smtpPort: 587
+      smtpSecure: false     # STARTTLS
+      smtpIgnoreTLSError: false
+      smtpUsername: alessandro@kubespaces.io
+      smtpPassword: "{{ vault_forgejo_smtp_password }}"
+      smtpFrom: "Uptime Kuma VPS <alessandro@kubespaces.io>"
+      smtpTo: alessandro@kubespaces.io
+  notify-slack:
+    type: notification
+    name: Slack
+    active: true
+    is_default: true
+    config:
+      type: slack
+      applyExisting: false
+      slackwebhookURL: "{{ vault_slack_webhook_url }}"
+      slackusername: Uptime Kuma VPS
+      slackiconemo: ":rotating_light:"
+  # Dead man's switch: Uptime Kuma at home calls this every minute (home repo,
+  # monitor vps-watchdog). Silence for 5 minutes means home can't alert by itself.
+  home-alive:
+    type: push
+    name: Home (Uptime Kuma on the nas)
+    interval: 300
+    max_retries: 0
+    retry_interval: 60
+    push_token: "{{ vault_uptime_kuma_home_push_token }}"
+    notification_name_list: [notify-email, notify-slack]
