@@ -13,40 +13,6 @@ docker_users:
 loki_username: "{{ vault_loki_username }}"
 loki_password: "{{ vault_loki_password }}"
 
-# Borg Backup configuration
-borg_repository: "{{ vault_borg_repository }}"
-borg_ssh_user: "{{ vault_borg_ssh_user }}"
-borg_ssh_host: "{{ vault_borg_ssh_host }}"
-borg_ssh_host_key: "feynman.rhino-butterfly.ts.net ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMUtd+clmg3FHLP9SpSNNda7F0rdRTat3BvEA0LovbX+"
-borg_passphrase: "{{ vault_borg_passphrase }}"
-borg_ssh_key: "/home/ubuntu/.ssh/nas"  # SSH key for Mac Mini
-borg_version: "1.4.1"  # Latest stable with ARM64 support
-borg_remote_path: "/opt/homebrew/bin/borg"  # Homebrew install on Mac Mini (Apple Silicon)
-borg_backup_paths:
-  - /etc
-  - /home
-  - /root
-  - /var/log
-  - /opt/local-path-provisioner
-  - /usr/local
-  - /var/lib/docker
-borg_exclude_patterns:
-  - "*.cache"
-  - "*/cache/*"
-  - "*/fonts/*"
-  - "*/tmp/*"
-  - "*/temp/*"
-  - "*.tmp"
-  - "*.temp"
-  - "*/.git/*"
-  - "*/node_modules/*"
-  - "*/__pycache__/*"
-  - "*/venv/*"
-  - "*/virtualenv/*"
-  - "*/.vscode-server/*"
-  - "*/.npm/*"
-  - "*/.claude/*"
-
 # Tailscale configuration
 tailscale_auth_key: "{{ vault_tailscale_auth_key }}"
 tailscale_hostname: "oracle-{{ inventory_hostname }}"

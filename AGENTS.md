@@ -5,7 +5,7 @@
 CloudLab manages an OCI host with Terraform, Ansible, and Flux GitOps. Root files include `site.yml`, `ansible.cfg`, `inventory.ini.example`, and `deploy.sh`.
 
 - `terraform/`: OCI VM, network, variables, outputs, and `terraform.tfvars.example`.
-- `roles/`: Ansible roles for host services such as `common`, `packages`, `k0s`, `flux`, `borg`, `tailscale`, and `datadog`.
+- `roles/`: Ansible roles for host services such as `common`, `packages`, `k0s`, `flux`, `restic`, `tailscale`, and `datadog`.
 - `group_vars/oracle_hosts/`: shared Ansible variables; keep secrets in encrypted `vault.yml`.
 - `gitops/`: Flux-managed Kubernetes manifests. `gitops/kustomization.yaml` is the root entry point; apps live under `gitops/apps/{app}/`.
 - `charts/`: local Helm charts and values.

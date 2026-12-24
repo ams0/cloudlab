@@ -22,7 +22,7 @@ ansible-vault edit group_vars/oracle_hosts/vault.yml   # Edit secrets
 
 `ansible.cfg` sets `vault_password_file = .vault_password`, so no `--ask-vault-pass` is needed locally.
 
-Available tags (order matches `site.yml`): `common`, `packages`, `fail2ban`/`security`, `cron`, `docker`, `traefik`/`ingress`, `tailscale`, `sshfs`/`backup`, `borg`/`backup`, `datadog`/`monitoring`, `alloy`/`monitoring`, `k0s`/`kubernetes`, `flux`/`gitops`, `flux-webhook`/`gitops`, `claude-code`/`tools`
+Available tags (order matches `site.yml`): `common`, `packages`, `fail2ban`/`security`, `cron`, `docker`, `traefik`/`ingress`, `tailscale`, `sshfs`/`backup`, `datadog`/`monitoring`, `alloy`/`monitoring`, `k0s`/`kubernetes`, `flux`/`gitops`, `restic`/`backup`, `flux-webhook`/`gitops`, `claude-code`/`tools`
 
 ### Terraform
 ```bash
@@ -81,7 +81,7 @@ OCI ARM64 VM (Terraform)
        └── Applications (Helm charts via Flux)
 ```
 
-Host-level services (Ansible-managed): Traefik (reverse proxy), Tailscale (VPN), Docker, Fail2ban, BorgBackup, Datadog agent, Grafana Alloy (Docker container tailing the journal + `/var/log` files → Loki).
+Host-level services (Ansible-managed): Traefik (reverse proxy), Tailscale (VPN), Docker, Fail2ban, restic backup, Datadog agent, Grafana Alloy (Docker container tailing the journal + `/var/log` files → Loki).
 
 Logging has two Alloy deployments: the **host** one (`roles/alloy/`, ships journald and host log files) and the **cluster** one (`gitops/alloy/`, DaemonSet tailing `/var/log/pods/*`). Both push to the same Loki. Traefik logs via `json-file` + Alloy — never the Loki Docker log driver, which creates a boot-order circular dependency that wedges the host.
 
@@ -100,7 +100,6 @@ roles/               — 15 Ansible roles orchestrated by site.yml
   traefik/           — Reverse proxy (host-level, Docker-based)
   tailscale/         — Mesh VPN client
   sshfs/             — Remote filesystem mounts
-  borg/              — BorgBackup for host-level backups (failing; superseded by restic)
   restic/            — Nightly backup of databases, volumes and cluster state to the home nas
   datadog/           — Monitoring agent
   alloy/             — Grafana Alloy log shipper (Docker, host logs → Loki)

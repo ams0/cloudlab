@@ -19,7 +19,7 @@ This repos is available on [GitHub](https://github.com/ams0/cloudlab.git) and on
     ├── cron/           # Cron job management
     ├── docker/         # Docker installation
     ├── tailscale/      # Tailscale VPN
-    ├── borg/           # Borg Backup 2.0
+    ├── restic/         # Nightly backup to the home nas
     ├── datadog/        # Datadog monitoring
     └── kubernetes/     # Kubernetes installation
 ```
@@ -91,14 +91,6 @@ cron_jobs:
     hour: "1"
     weekday: "0"
     job: "find /var/log -name '*.log' -mtime +30 -delete"
-```
-
-**Borg Backup:**
-```yaml
-borg_repository: "ssh://backup-user@backup-server.com/~/backups/{{ inventory_hostname }}"
-borg_ssh_user: "backup-user"
-borg_ssh_host: "backup-server.com"
-borg_passphrase: "your-secure-passphrase"  # Use ansible-vault
 ```
 
 **Tailscale:**

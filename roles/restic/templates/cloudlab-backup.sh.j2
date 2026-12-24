@@ -98,7 +98,8 @@ restic backup --host cloudlab --tag nightly \
   --exclude "$bao" \
   --exclude "$VOLUMES/*_uptime-kuma_*/mariadb" \
   --exclude "$VOLUMES/*_uptime-kuma_*/run" \
-  "$STAGE" "$VOLUMES" /etc
-restic forget --host cloudlab --tag nightly {{ restic_keep }} --prune
+  "$STAGE" "$VOLUMES" /etc /home/ubuntu
+# Grouped by host, so changing the folders above does not split the history
+restic forget --host cloudlab --tag nightly --group-by host {{ restic_keep }} --prune
 # Sundays also re-read a tenth of the stored data
 if [ "$(date +%u)" = 7 ]; then restic check --read-data-subset=10%; else restic check; fi

@@ -29,10 +29,7 @@ This project uses Ansible Vault to encrypt sensitive information like API keys, 
 
 3. **Update your secrets in the vault file:**
    - `vault_tailscale_auth_key`: Your Tailscale auth key
-   - `vault_borg_repository`: Your backup repository URL
-   - `vault_borg_ssh_user`: Backup server username
-   - `vault_borg_ssh_host`: Backup server hostname
-   - `vault_borg_passphrase`: Secure passphrase for Borg encryption
+   - `vault_borg_passphrase`: Only for opening old Borg backups on the Mac mini (Borg itself was removed)
 
 ## Usage
 

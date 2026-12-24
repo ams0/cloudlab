@@ -29,8 +29,6 @@
       tags: [tailscale]
     - role: sshfs
       tags: [sshfs, backup]
-    - role: borg
-      tags: [borg, backup]
     - role: datadog
       tags: [datadog, monitoring]
     - role: alloy

@@ -19,18 +19,9 @@ This document tracks all features and configurations implemented for the Oracle 
   - Automatic architecture detection
 - **Status**: ✅ Implemented
 
-### 3. Borg Backup
-- **Role**: `borg`
-- **Description**: Automated backup solution using BorgBackup
-- **Features**:
-  - Borg 1.4.1 ARM64 binary installation
-  - Remote backup to Synology NAS
-  - Systemd timer for scheduled backups (daily at 02:30)
-  - SSH key authentication
-  - Repository encryption (repokey-blake2)
-  - Backup paths: `/home`, `/root`, `/etc`, `/usr/local`
-  - Retention policy: 7 daily, 4 weekly, 6 monthly, 1 yearly
-  - Remote path configuration for Synology NAS
+### 3. Restic Backup
+- **Role**: `restic`
+- **Description**: Nightly encrypted backup to the home nas, see `roles/restic/README.md`
 - **Status**: ✅ Implemented
 
 ### 4. Datadog Agent
@@ -75,7 +66,6 @@ This document tracks all features and configurations implemented for the Oracle 
 - File: `group_vars/oracle_hosts/vault.yml`
 
 ### SSH Key Management
-- Existing SSH key usage for Borg backups (`/home/ubuntu/.ssh/nas`)
 - Secure authentication without password storage
 
 ### 8. Kubernetes (k3s)

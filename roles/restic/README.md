@@ -11,7 +11,7 @@ nas (bucket `cloudlab-backup`, over Tailscale). Kept: 14 daily, 8 weekly, 6 mont
 | SQLite files in volumes | SQLite online backup |
 | OpenBao | file copy, repeated until nothing changed during it |
 | etcd (all objects and Secrets), CA, k0s config | `k0s backup` |
-| Other volume files, `/etc` | as is |
+| Other volume files, `/etc`, `/home/ubuntu` | as is |
 
 Uptime Kuma on the nas ("Nightly backup to nas") alerts on a failed run, or after
 26 hours without a good one. New apps are picked up automatically; one with another
