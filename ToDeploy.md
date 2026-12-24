@@ -24,7 +24,6 @@
 - [ ] [RustFS](https://s3.vps.kubespaces.cloud/)
 - [ ] [Element Community](https://github.com/element-hq/ess-helm)
 - [ ] Pretalx
-- [ ] Velero + Restic to replace Borg
 - [ ] Restic Browser
 - [ ] [Borgwarehouse / Backrest / Restic HTTP Server](https://github.com/axelhahn/restic-http-server-for-synology)
 - [ ] [Documenso](https://github.com/documenso/documenso)

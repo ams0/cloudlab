@@ -15,7 +15,6 @@ alloy_loki_url: "https://loki.vps.kubespaces.cloud/loki/api/v1/push"
 # These are useful host log files that exist outside the journal.
 alloy_log_files:
   - { path: "/var/log/fail2ban.log",                                 job: "fail2ban" }
-  - { path: "/var/log/velero-rsync.log",                             job: "velero-rsync" }
   - { path: "/var/log/cloud-init.log",                               job: "cloud-init" }
   - { path: "/var/log/dpkg.log",                                     job: "dpkg" }
   - { path: "/var/log/unattended-upgrades/unattended-upgrades.log",  job: "unattended-upgrades" }

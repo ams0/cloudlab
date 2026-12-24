@@ -14,7 +14,6 @@ resources:
   - keycloak-operator
   - uptime-kuma
   - n8n
-  - renovate-operator
   - twenty
   - actual
   - opengym

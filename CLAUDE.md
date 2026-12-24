@@ -124,7 +124,6 @@ gitops/              — All Kubernetes manifests, Flux-managed
   gateway-api/       — Gateway API CRDs
   local-path-provisioner/ — Storage provisioner for single-node
   argocd/            — ArgoCD (alternative GitOps)
-  velero/            — Disabled; backups are done by roles/restic
   flux-receiver/     — Webhook receiver config
   system/            — Empty placeholder kustomization (resources: [])
 charts/              — Local Helm charts (alarik, forgejo-runner); alarik is published to GHCR by CI

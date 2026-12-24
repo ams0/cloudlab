@@ -28,7 +28,6 @@ resources:
 #- alloy
 #- clickhouse
 #- argocd
-#- velero
 
 # --- applications (re-enabling one at a time) ---
 # Which apps are live is controlled in apps/kustomization.yaml
