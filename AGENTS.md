@@ -39,6 +39,8 @@ Recent commits use short imperative subjects and conventional prefixes, especial
 
 Pull requests should describe the affected layer (`terraform`, `roles`, `gitops`, `charts`, or `ingress`), list validation commands run, link related issues, and include screenshots or `kubectl`/`flux` output for user-facing app changes.
 
+For every notable change (new, changed, removed or fixed, that the owner would notice), add a line to `CHANGELOG.md` in the private `home` repo, checked out next to this one (`../home`). Mark it **VPS**, write one or two short sentences for people under today's date, and commit and push it there. Leave out routine version updates, internal refactors and anything secret. If `../home` isn't there, say so instead.
+
 ## Security & Configuration Tips
 
 Do not commit real secrets, kubeconfigs, Terraform state, or private inventory values. Use `ansible-vault edit group_vars/oracle_hosts/vault.yml` for secrets and keep `terraform.tfvars` local. Start from `inventory.ini.example` and `terraform/terraform.tfvars.example`.

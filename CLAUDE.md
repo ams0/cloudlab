@@ -8,6 +8,10 @@ CloudLab manages a single Oracle Cloud (OCI) ARM64 host using **Terraform** (inf
 
 Domain: `*.vps.kubespaces.cloud`
 
+## Changelog
+
+Add notable changes to the changelog in `../home`, as described under "Commit & Pull Request Guidelines" in `AGENTS.md`.
+
 ## Commands
 
 ### Ansible
