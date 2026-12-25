@@ -313,7 +313,7 @@ Exceptions:
 - **Wekan** uses MongoDB (bundled subchart, Meteor.js legacy)
 - **Harbor** uses its own bundled PostgreSQL (custom image `ams0/harbor-db`)
 - **Supabase** bundles its own PostgreSQL
-- **Actual, Uptime Kuma, Omni** use embedded SQLite (no external DB)
+- **Uptime Kuma, Omni** use embedded SQLite (no external DB)
 
 ### PVC Convention
 
@@ -404,7 +404,7 @@ GitHub Actions triggers on `roles/**` or `ingress/**` changes. Supports manual d
 `gitops/apps/kustomization.yaml` is the source of truth — check it rather than trusting this list.
 
 ### Active (uncommented in the apps kustomization)
-Keycloak, n8n, Stakater Reloader, Garage, Forgejo, Dashy, Actual, OpenClaw, Authentik, Open WebUI, Coder, Vikunja, WAHA, Omni, Tailscale, Alarik, Uptime Kuma, Outline, RustFS, Atlantis
+Keycloak, n8n, Stakater Reloader, Garage, Forgejo, Dashy, OpenClaw, Authentik, Open WebUI, Coder, Vikunja, WAHA, Omni, Tailscale, Alarik, Uptime Kuma, Outline, RustFS, Atlantis
 
 ### Commented out
 Harbor, Minecraft, Rancher, XWiki, Wekan (resource savings); Supabase (StatefulSet immutable-field error blocking Flux); Vault (awaiting initialization)
